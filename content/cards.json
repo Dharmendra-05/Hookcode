@@ -1,0 +1,103 @@
+{
+  "concepts": [
+    {
+      "id": "variables",
+      "title": "Variables",
+      "objective": "A variable holds the latest assigned value.",
+      "predict": {
+        "id": "variables-predict",
+        "interaction": "choice",
+        "prompt": "What does this print?",
+        "code": ["x = 1", "x = x + 2", "print(x)"],
+        "options": ["1", "2", "3"],
+        "answer_index": 2,
+        "explanation": "The second assignment replaces x with 3. print shows that latest value."
+      },
+      "analogy": {
+        "id": "variables-analogy",
+        "interaction": "choice",
+        "prompt": "After these two lines, what is inside the jar named x?",
+        "analogy": "A variable is a labeled jar. A new assignment replaces what is inside. It does not keep the old value beside the new one.",
+        "code": ["x = 1", "x = x + 2"],
+        "options": ["the number 1", "the number 1 and the number 3", "the number 3"],
+        "answer_index": 2,
+        "explanation": "The jar named x now holds 3, because the second line replaced 1."
+      },
+      "retention": {
+        "id": "variables-retention",
+        "interaction": "choice",
+        "prompt": "What does this print?",
+        "code": ["score = 10", "score = score - 4", "print(score)"],
+        "options": ["10", "6", "14"],
+        "answer_index": 1,
+        "explanation": "score becomes 10 minus 4. The latest value is 6."
+      }
+    },
+    {
+      "id": "if_else",
+      "title": "If/else",
+      "objective": "Only the branch whose test is true runs.",
+      "predict": {
+        "id": "if-else-predict",
+        "interaction": "choice",
+        "prompt": "What prints?",
+        "code": ["n = 5", "if n > 3:", "    print(\"big\")", "else:", "    print(\"small\")"],
+        "options": ["big", "small", "big and small"],
+        "answer_index": 0,
+        "explanation": "5 is greater than 3, so only the if branch runs."
+      },
+      "analogy": {
+        "id": "if-else-analogy",
+        "interaction": "choice",
+        "prompt": "When the test is true, which path runs?",
+        "analogy": "An if/else is a fork in the path. You take one branch. You do not walk both.",
+        "code": ["if n > 3:", "    print(\"big\")", "else:", "    print(\"small\")"],
+        "options": ["only the if branch", "only the else branch", "both branches"],
+        "answer_index": 0,
+        "explanation": "A true test selects the if branch and skips the else branch."
+      },
+      "retention": {
+        "id": "if-else-retention",
+        "interaction": "choice",
+        "prompt": "What prints?",
+        "code": ["n = 2", "if n > 3:", "    print(\"big\")", "else:", "    print(\"small\")"],
+        "options": ["big", "small", "big and small"],
+        "answer_index": 1,
+        "explanation": "2 is not greater than 3, so the else branch runs."
+      }
+    },
+    {
+      "id": "for_loops",
+      "title": "For loops",
+      "objective": "range(n) runs the body n times, counting from 0.",
+      "predict": {
+        "id": "for-loops-predict",
+        "interaction": "choice",
+        "prompt": "What prints?",
+        "code": ["for i in range(3):", "    print(i)"],
+        "options": ["0 1 2", "1 2 3", "0 1 2 3"],
+        "answer_index": 0,
+        "explanation": "range(3) yields 0, then 1, then 2. The body runs three times."
+      },
+      "analogy": {
+        "id": "for-loops-analogy",
+        "interaction": "choice",
+        "prompt": "How many times does the body run?",
+        "analogy": "A for loop is a stamp. range(3) stamps the body three times and starts the count at 0.",
+        "code": ["for i in range(3):", "    print(i)"],
+        "options": ["2", "3", "4"],
+        "answer_index": 1,
+        "explanation": "range(3) produces three numbers, so the body runs three times."
+      },
+      "retention": {
+        "id": "for-loops-retention",
+        "interaction": "choice",
+        "prompt": "What prints?",
+        "code": ["for i in range(2):", "    print(i)"],
+        "options": ["0 1", "1 2", "0 1 2"],
+        "answer_index": 0,
+        "explanation": "range(2) yields 0 and 1. The body runs twice."
+      }
+    }
+  ]
+}
