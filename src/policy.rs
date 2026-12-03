@@ -1,8 +1,36 @@
 //! Deterministic format rules. This is a baseline, not a trained model.
 
 pub const POLICY_VERSION: &str = "rules-v1";
+pub const DIFFICULTY_POLICY_VERSION: &str = "difficulty-v1";
 pub const IDLE_SWITCH_MS: u64 = 8_000;
 pub const ERRORS_TO_SWITCH: u32 = 2;
+pub const CORRECT_TO_LEVEL_UP: u32 = 3;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct DifficultyState {
+    pub level: usize,
+    pub correct_streak: u32,
+    pub wrong_streak: u32,
+}
+
+pub fn update_difficulty(mut state: DifficultyState, correct: bool) -> DifficultyState {
+    if correct {
+        state.correct_streak = state.correct_streak.saturating_add(1);
+        state.wrong_streak = 0;
+        if state.correct_streak >= CORRECT_TO_LEVEL_UP {
+            state.level = (state.level + 1).min(2);
+            state.correct_streak = 0;
+        }
+    } else {
+        state.correct_streak = 0;
+        state.wrong_streak = state.wrong_streak.saturating_add(1);
+        if state.wrong_streak >= ERRORS_TO_SWITCH {
+            state.level = state.level.saturating_sub(1);
+            state.wrong_streak = 0;
+        }
+    }
+    state
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Phase {

@@ -1,13 +1,17 @@
-# HookCode demo scope
+# HookCode product scope
 
-This repository is a hackathon slice, not the 12-week blueprint in `asset/pdf`.
+HookCode is a local-first Python practice app with an optional hosted AI provider and optional Supabase account sync.
 
-Build and keep:
+Keep the core experience usable without accounts or API keys:
 
-- One Rust binary (Axum) serving the static page in `static/`.
-- Six lesson cards plus three retention questions in `content/cards.json`.
-- Deterministic format rules in `src/policy.rs` (`rules-v1`).
-- SQLite history of attempts and the reason for each decision.
-- The seeded simulator in `src/simulator.rs`.
+- One Rust/Axum binary serves the static app and stores local learner state in SQLite.
+- The expanded curriculum is in `content/curriculum.json`: eight Python topics, four question formats, and three difficulty levels.
+- Each learner path records served question IDs and attempts so the built-in question bank does not repeat.
+- Difficulty progression is deterministic `difficulty-v1`: three consecutive correct answers raise the next unseen question one level; two consecutive misses lower it one level.
+- The answer key stays server-side. Reveal an explanation after every submitted answer.
+- OpenRouter keys are entered through app Settings and stored locally with user-only file permissions. Never return or log the key.
+- Supabase email/password auth and attempt sync are optional. Use only a publishable/anon key in the browser, and enforce ownership with the SQL migration’s RLS policies. Never use a service-role key in the app.
+- The Pyodide runner is lazy-loaded into a module worker, with a short execution timeout and a limited set of Python built-ins. Do not describe this as a secure environment for untrusted production workloads.
+- Keep the legacy fixed-seed `rules-v1` simulator in Methodology and label it synthetic, not current product progress or human-study evidence.
 
-Do not add Tauri, React, Pyodide, a webcam, a live model API, accounts, or a hosted backend unless the maintainer asks. Do not describe interaction estimates as attention or emotion.
+Do not add Tauri, React, webcam tracking, or claims about attention or emotion. Do not claim AI-generated questions are guaranteed correct.
